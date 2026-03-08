@@ -34,7 +34,6 @@ void analyzeCode(vector<string>& code) {
         }
 
         
-        // check for mid +/- 1 updates; trim spaces to catch variants like "mid + 1"
         {
             string tmp = line;
             tmp.erase(remove(tmp.begin(), tmp.end(), ' '), tmp.end());
@@ -122,4 +121,5 @@ int main()
     printComplexity();
 
     return 0;
+
 }
