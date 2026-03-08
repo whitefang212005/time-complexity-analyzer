@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Time Complexity Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Time Complexity Analyzer</h1>
+
+<textarea id="code" placeholder="Paste your C++ code here"></textarea>
+
+<br>
+
+<button onclick="analyze()">Analyze</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+function analyze(){
+
+let code = document.getElementById("code").value;
+
+fetch("http://127.0.0.1:5000/analyze",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({code:code})
+})
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("result").innerText=data.result;
+});
+
+}
+
+</script>
+
+</body>
+</html>
